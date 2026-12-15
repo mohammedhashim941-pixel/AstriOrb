@@ -14,7 +14,7 @@ const foldLine = (line, width = 72) => {
   return parts.join('\r\n ');
 };
 
-/** Generates the vCard 3.0 text. Pass base64 PNG data to embed a contact photo. */
+/** Generates the vCard 3.0 text. Pass base64 JPEG data to embed a contact photo. */
 export function generateVCard(photoBase64) {
   const { street, city, region, postalCode, country } = COMPANY.address;
   const address = ['', '', street, city, region, postalCode, country].map(escapeValue).join(';');
@@ -33,7 +33,7 @@ export function generateVCard(photoBase64) {
     `URL:${PERSON.linkedin}`,
     `ADR;TYPE=WORK:${address}`,
     `NOTE:${COMPANY.brand} — ${COMPANY.tagline}. Card: ${CARD_URL}`,
-    ...(photoBase64 ? [`PHOTO;ENCODING=b;TYPE=PNG:${photoBase64}`] : []),
+    ...(photoBase64 ? [`PHOTO;ENCODING=b;TYPE=JPEG:${photoBase64}`] : []),
     'END:VCARD'
   ]
     .map((line) => foldLine(line))
@@ -44,7 +44,7 @@ let photoPromise;
 
 /** Fetches the contact photo ahead of time so saving stays instant. */
 export function preloadVCardPhoto() {
-  photoPromise ??= fetch('/contact-photo.png')
+  photoPromise ??= fetch('/contact-photo.jpg')
     .then((response) => {
       if (!response.ok) throw new Error('Contact photo unavailable');
       return response.arrayBuffer();

@@ -375,8 +375,31 @@
 
 .pc-person-info {
   display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: calc(14 * var(--u));
+}
+
+.pc-person-text {
+  display: flex;
   flex-direction: column;
-  gap: calc(3 * var(--u));
+  gap: calc(5 * var(--u));
+  min-width: 0;
+}
+
+/* Round portrait on a deep teal disc, with a fine amber ring. */
+.pc-portrait {
+  display: block;
+  flex-shrink: 0;
+  width: calc(58 * var(--u));
+  height: calc(58 * var(--u));
+  border-radius: 50%;
+  object-fit: cover;
+  background: radial-gradient(circle at 50% 40%, #1d3a38 0%, #0b2020 70%);
+  box-shadow:
+    0 0 0 1px rgba(var(--accent-rgb), 0.55),
+    0 0 0 4px rgba(7, 22, 22, 0.6),
+    0 8px 20px rgba(0, 0, 0, 0.45);
 }
 
 /* Type system: serif for the person, mono for the brand voice (matches
@@ -834,7 +857,18 @@
   }
 
   .pc-person-info {
-    gap: 6px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+
+  .pc-person-text {
+    gap: 8px;
+  }
+
+  .pc-portrait {
+    width: 84px;
+    height: 84px;
   }
 
   .pc-person-name {

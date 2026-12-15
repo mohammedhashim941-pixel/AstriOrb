@@ -378,8 +378,18 @@ const ProfileCardComponent = ({
 
                                 <div className="pc-col-right">
                                     <div className="pc-person-info">
-                                        <h1 className="pc-person-name">{PERSON.fullName}</h1>
-                                        <p className="pc-person-role">{PERSON.title}</p>
+                                        <img
+                                            src={PERSON.photo}
+                                            alt={PERSON.fullName}
+                                            className="pc-portrait"
+                                            width="384"
+                                            height="384"
+                                            decoding="async"
+                                        />
+                                        <div className="pc-person-text">
+                                            <h1 className="pc-person-name">{PERSON.fullName}</h1>
+                                            <p className="pc-person-role">{PERSON.title}</p>
+                                        </div>
                                     </div>
 
                                     <div className="pc-contact-info">

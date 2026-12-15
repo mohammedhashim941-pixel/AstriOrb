@@ -16,7 +16,8 @@ const PUBLIC_PRECACHE = [
   '/icons/icon-192.png',
   '/icons/icon-512.png',
   '/icons/icon-maskable-512.png',
-  '/contact-photo.png',
+  '/contact-photo.jpg',
+  '/portrait.webp',
 ]
 
 /** Emits /sw.js with the hashed build output in its offline precache list. */

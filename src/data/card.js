@@ -8,6 +8,7 @@ export const PERSON = {
   firstName: 'Mohammed',
   lastName: 'Hashim',
   title: 'Founder & Managing Director',
+  photo: '/portrait.webp',
   phone: '+918848953850',
   phoneDisplay: '+91 88489 53850',
   whatsapp: `https://wa.me/918848953850?text=${encodeURIComponent('Hi Hashim, we met ...')}`,
