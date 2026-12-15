@@ -48,17 +48,84 @@ body {
 
 
 
-.pixel-blast-container {
-  animation: background-fade-in 1s ease-out;
+.app-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 42% at 50% -4%, rgba(var(--accent-rgb), 0.11), transparent 70%),
+    radial-gradient(80% 55% at 50% 108%, rgba(38, 112, 106, 0.22), transparent 70%),
+    radial-gradient(120% 90% at 50% 50%, #0a1d1d 0%, var(--bg-color) 70%);
+  animation: backdrop-in 1.2s ease-out both;
 }
 
-@keyframes background-fade-in {
-  from {
-    opacity: 0;
+/* Thin tilted ellipses centred behind the card; each carries one amber point. */
+.app-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+.app-orbit::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 12px 2px rgba(var(--accent-rgb), 0.55);
+}
+
+.app-orbit-outer {
+  width: max(1500px, 150vmax);
+  height: max(560px, 56vmax);
+  rotate: -14deg;
+  animation: orbit-drift 140s linear infinite;
+}
+
+.app-orbit-inner {
+  width: max(960px, 98vmax);
+  height: max(360px, 36vmax);
+  rotate: 166deg;
+  border-color: rgba(var(--accent-rgb), 0.16);
+  animation: orbit-drift 200s linear infinite reverse;
+}
+
+.app-orbit-inner::after {
+  width: 4px;
+  height: 4px;
+  top: -2px;
+  left: calc(50% - 2px);
+  opacity: 0.7;
+}
+
+@keyframes orbit-drift {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Tall phone screens: rings stand more upright so they frame the card. */
+@media (max-width: 640px) {
+  .app-orbit-outer {
+    width: 210vw;
+    height: 120vh;
   }
 
-  to {
-    opacity: 1;
+  .app-orbit-inner {
+    width: 150vw;
+    height: 80vh;
   }
 }
 

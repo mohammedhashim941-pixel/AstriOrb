@@ -10,14 +10,8 @@ import logo from './assets/logo.svg';
 import { grain, shape } from './assets/textures';
 import './App.css';
 
-const PixelBlast = React.lazy(() => import('./components/PixelBlast'));
-
 const loadQRCodeModal = () => import('./component/QRCodeModal');
 const QRCodeModal = React.lazy(loadQRCodeModal);
-
-// The animated dots start after the card is usable, so setting up WebGL
-// can't block someone tapping Save or WhatsApp on a slower phone.
-const BACKGROUND_DELAY_MS = 3000;
 
 const whenIdle = (callback) => {
   if ('requestIdleCallback' in window) window.requestIdleCallback(callback, { timeout: 2000 });
@@ -28,7 +22,6 @@ function App() {
   const [isQRModalOpen, setIsQRModalOpen] = useState(false);
   const [toast, setToast] = useState({ message: '', type: 'success' });
   const [isFlipped, setIsFlipped] = useState(false);
-  const [backgroundReady, setBackgroundReady] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
 
   // The card paints first; everything optional loads when the browser is free.
@@ -38,8 +31,6 @@ function App() {
       preloadVCardPhoto();
       initAnalytics();
     });
-    const timer = setTimeout(() => setBackgroundReady(true), BACKGROUND_DELAY_MS);
-    return () => clearTimeout(timer);
   }, []);
 
   const handleShowToast = useCallback((message, type = 'success') => {
@@ -64,28 +55,11 @@ function App() {
 
   return (
     <div className="App">
-      {backgroundReady && (
-        <ErrorBoundary>
-          <Suspense fallback={null}>
-            <PixelBlast
-              variant="square"
-              pixelSize={4}
-              color="#8A5A16"
-              patternScale={2}
-              patternDensity={1}
-              pixelSizeJitter={0}
-              enableRipples={!reducedMotion}
-              rippleSpeed={0.4}
-              rippleThickness={0.12}
-              rippleIntensityScale={1.5}
-              speed={reducedMotion ? 0 : 0.5}
-              edgeFade={0.25}
-              transparent={true}
-              style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0 }}
-            />
-          </Suspense>
-        </ErrorBoundary>
-      )}
+      {/* Quiet backdrop: a deep field and two slow orbit rings, pure CSS. */}
+      <div className="app-backdrop" aria-hidden="true">
+        <div className="app-orbit app-orbit-outer" />
+        <div className="app-orbit app-orbit-inner" />
+      </div>
 
       <main className="card-container-flex">
         <ProfileCard
