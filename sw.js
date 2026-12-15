@@ -1,6 +1,6 @@
 /* Built into /sw.js by the serviceWorker plugin in vite.config.js. */
-const CACHE_NAME = 'card-93387dc2e738';
-const PRECACHE_URLS = ["/","/manifest.webmanifest","/favicon.svg","/favicon-32.png","/apple-touch-icon.png","/icons/icon-192.png","/icons/icon-512.png","/icons/icon-maskable-512.png","/contact-photo.png","/assets/inter-latin-400-normal-C38fXH4l.woff2","/assets/inter-latin-600-normal-LgqL8muc.woff2","/assets/jetbrains-mono-latin-700-normal-BYuf6tUa.woff2","/assets/index-DDRG_DzI.css","/assets/PixelBlast-DraeXX9e.css","/assets/QRCodeModal-rB4EraNi.css","/assets/vendor-three-1dI_QNP4.js","/assets/vendor-react-DF3nNwgj.js","/assets/index-B2TWnLhx.js","/assets/PixelBlast-C9Qm3gbS.js","/assets/QRCodeModal-Z-_uCUrs.js"];
+const CACHE_NAME = 'card-197d50796c6a';
+const PRECACHE_URLS = ["/","/manifest.webmanifest","/favicon.svg","/favicon-32.png","/apple-touch-icon.png","/icons/icon-192.png","/icons/icon-512.png","/icons/icon-maskable-512.png","/contact-photo.jpg","/portrait.webp","/assets/inter-latin-600-normal-LgqL8muc.woff2","/assets/jetbrains-mono-latin-700-normal-BYuf6tUa.woff2","/assets/inter-latin-400-normal-C38fXH4l.woff2","/assets/jetbrains-mono-latin-500-normal-BWZEU5yA.woff2","/assets/instrument-serif-latin-400-normal-DnYpCC2O.woff2","/assets/index-CEZWUAaG.css","/assets/QRCodeModal-rB4EraNi.css","/assets/vendor-react-DF3nNwgj.js","/assets/index-VPLSMLFA.js","/assets/QRCodeModal-h0hYwavB.js"];
 const NAVIGATION_TIMEOUT_MS = 3000;
 // Precached and page requests can differ in headers such as Origin.
 const MATCH_OPTIONS = { ignoreVary: true };
