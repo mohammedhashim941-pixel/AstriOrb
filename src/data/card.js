@@ -24,9 +24,12 @@ export const COMPANY = {
   website: 'https://astriorb.com',
   websiteDisplay: 'astriorb.com',
   established: 'Est. 2025',
+  productsUrl: 'https://astriorb.com/products',
   recognition: 'DPIIT Recognised Startup',
   oneLiner:
     'An independent product technology company from Kerala, India, building consumer software and smart hardware across finance, healthcare, food tech and productivity.',
+  /** The shorter line the card's back side shows. */
+  cardLine: 'We build our own consumer software and smart hardware, from Kerala.',
   address: {
     street: 'JC Chambers, 3rd Floor, Panampilly Nagar',
     city: 'Ernakulam',
@@ -39,6 +42,7 @@ export const COMPANY = {
 export const PRODUCTS = [
   {
     name: 'Fisclok',
+    short: 'Private, offline-first finance tracker',
     status: 'live',
     statusLabel: 'Live on Google Play',
     description: 'Private, offline-first personal finance tracker with Drive backup, budgets and insights',
@@ -47,18 +51,21 @@ export const PRODUCTS = [
   },
   {
     name: 'DrCo',
+    short: 'Hospital booking and live patient queue',
     status: 'pilot',
     statusLabel: 'Piloting with hospitals',
     description: 'Doctor booking and live patient queue system for hospitals'
   },
   {
     name: 'Tastory',
+    short: 'Find the best dishes, not just restaurants',
     status: 'dev',
     statusLabel: 'In development',
     description: 'Food discovery: find the best dishes around you, not just restaurants'
   },
   {
     name: 'Ride On Watch',
+    short: 'Bike navigation on your smartwatch',
     status: 'dev',
     statusLabel: 'In development',
     description: 'Bike navigation on your smartwatch'

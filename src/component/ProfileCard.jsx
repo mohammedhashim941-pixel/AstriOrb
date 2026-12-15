@@ -1,6 +1,6 @@
 
 import React, { useEffect, useRef, useCallback, useMemo, useState } from 'react';
-import { Phone, Mail, Globe, MessageCircle, Briefcase, Linkedin } from 'lucide-react';
+import { Phone, Mail, Globe, MessageCircle, Briefcase, Linkedin, ArrowUpRight } from 'lucide-react';
 import { COMPANY, PERSON, PRODUCTS } from '../data/card';
 import { triggerHaptic } from '../utils/vcard';
 import { track } from '../utils/analytics';
@@ -420,7 +420,7 @@ const ProfileCardComponent = ({
                                     </div>
                                 </div>
 
-                                <p className="pc-back-oneliner">{COMPANY.oneLiner}</p>
+                                <p className="pc-back-oneliner">{COMPANY.cardLine}</p>
 
                                 <div className="pc-back-products">
                                     <h2 className="pc-back-heading">Products</h2>
@@ -448,10 +448,14 @@ const ProfileCardComponent = ({
                                                         <span className={`pc-status pc-status-${product.status}`}>{product.statusLabel}</span>
                                                     )}
                                                 </div>
-                                                <p className="pc-product-desc">{product.description}</p>
+                                                <p className="pc-product-desc">{product.short}</p>
                                             </li>
                                         ))}
                                     </ul>
+                                    <a className="pc-back-more" href={COMPANY.productsUrl} target="_blank" rel="noreferrer">
+                                        All products at {COMPANY.websiteDisplay}
+                                        <ArrowUpRight size={14} aria-hidden="true" />
+                                    </a>
                                 </div>
 
                                 <div className="pc-back-footer">

@@ -527,9 +527,30 @@
 .pc-back-oneliner {
   display: block;
   margin: 0;
-  font-size: calc(12 * var(--u));
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.9);
+  font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
+  font-size: calc(21 * var(--u));
+  line-height: 1.2;
+  color: #fff;
+}
+
+.pc-back-more {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(4 * var(--u));
+  justify-self: start;
+  width: fit-content;
+  margin-top: calc(2 * var(--u));
+  font-size: calc(11 * var(--u));
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  pointer-events: auto;
+  border-radius: 0;
+}
+
+.pc-back-more:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .pc-back-products {
@@ -541,8 +562,11 @@
 .pc-back-heading {
   display: block;
   margin: 0;
-  font-size: calc(11 * var(--u));
-  font-weight: 600;
+  font-family: "JetBrains Mono", "Fira Code", monospace;
+  font-size: calc(10 * var(--u));
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   line-height: 1.2;
   color: var(--accent);
 }
@@ -902,9 +926,13 @@
   }
 
   .pc-back-oneliner {
-    font-size: 14.5px;
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.86);
+    font-size: 26px;
+    line-height: 1.15;
+  }
+
+  .pc-back-more {
+    min-height: 40px;
+    font-size: 13.5px;
   }
 
   .pc-back-products {
