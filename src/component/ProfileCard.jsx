@@ -340,12 +340,13 @@ const ProfileCardComponent = ({
     );
 
     const contactRows = [
-        { icon: Phone, href: `tel:${PERSON.phone}`, label: PERSON.phoneDisplay, ariaLabel: `Call ${PERSON.phoneDisplay}`, event: 'call_click' },
-        { icon: MessageCircle, href: PERSON.whatsapp, label: 'WhatsApp', external: true, event: 'whatsapp_click' },
-        { icon: Mail, href: `mailto:${PERSON.email}`, label: PERSON.email, ariaLabel: `Email ${PERSON.email}`, event: 'email_click' },
-        { icon: Globe, href: COMPANY.website, label: COMPANY.websiteDisplay, external: true },
-        { icon: Briefcase, href: PERSON.portfolio, label: 'Portfolio', external: true },
-        { icon: Linkedin, href: PERSON.linkedin, label: 'LinkedIn', external: true }
+        { id: 'phone', icon: Phone, href: `tel:${PERSON.phone}`, label: PERSON.phoneDisplay, ariaLabel: `Call ${PERSON.phoneDisplay}`, event: 'call_click' },
+        // Phones show WhatsApp in the bottom action bar, so this row is hidden there.
+        { id: 'whatsapp', icon: MessageCircle, href: PERSON.whatsapp, label: 'WhatsApp', external: true, event: 'whatsapp_click' },
+        { id: 'email', icon: Mail, href: `mailto:${PERSON.email}`, label: PERSON.email, ariaLabel: `Email ${PERSON.email}`, event: 'email_click' },
+        { id: 'website', icon: Globe, href: COMPANY.website, label: COMPANY.websiteDisplay, external: true },
+        { id: 'portfolio', icon: Briefcase, href: PERSON.portfolio, label: 'Portfolio', external: true },
+        { id: 'linkedin', icon: Linkedin, href: PERSON.linkedin, label: 'LinkedIn', external: true }
     ];
 
     const { street, city, region, postalCode, country } = COMPANY.address;
@@ -382,11 +383,11 @@ const ProfileCardComponent = ({
                                     </div>
 
                                     <div className="pc-contact-info">
-                                        {contactRows.map(({ icon, href, label, ariaLabel, external, event }) => (
+                                        {contactRows.map(({ id, icon, href, label, ariaLabel, external, event }) => (
                                             <a
-                                                key={label}
+                                                key={id}
                                                 href={href}
-                                                className="pc-contact-item"
+                                                className={`pc-contact-item pc-contact-${id}`}
                                                 aria-label={ariaLabel}
                                                 {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
                                                 onClick={() => {

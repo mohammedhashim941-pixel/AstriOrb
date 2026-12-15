@@ -90,7 +90,7 @@ body {
 
   /* Bottom padding keeps the card clear of the fixed action bar. */
   .card-container-flex {
-    padding: 12px 8px calc(92px + env(safe-area-inset-bottom));
+    padding: 16px 16px calc(88px + env(safe-area-inset-bottom));
     gap: 16px;
     width: 100%;
   }
