@@ -42,9 +42,34 @@ function serviceWorker() {
   }
 }
 
+// The name and the card's headings use these faces; fetching them with the
+// HTML stops the name from first appearing in a fallback font.
+const PRELOAD_FONTS = [/instrument-serif-latin-400-normal-[^/]*\.woff2$/, /jetbrains-mono-latin-500-normal-[^/]*\.woff2$/]
+
+/** Adds <link rel="preload"> tags for the hashed font files of the build. */
+function preloadFonts() {
+  return {
+    name: 'card-preload-fonts',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'post',
+      handler(_, ctx) {
+        if (!ctx.bundle) return []
+        return Object.keys(ctx.bundle)
+          .filter((file) => PRELOAD_FONTS.some((pattern) => pattern.test(file)))
+          .map((file) => ({
+            tag: 'link',
+            attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `/${file}`, crossorigin: '' },
+            injectTo: 'head',
+          }))
+      },
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), serviceWorker()],
+  plugins: [react(), serviceWorker(), preloadFonts()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

@@ -1,55 +1,48 @@
+/* ==========================================================================
+   AstriOrb card: one portrait card at every screen size.
+   Type: Instrument Serif for the person, JetBrains Mono for the brand voice
+   (matches astriorb.com), Inter for everything you read or tap.
+   ========================================================================== */
+
 :root {
   --pointer-x: 50%;
   --pointer-y: 50%;
   --pointer-from-center: 0;
   --pointer-from-top: 0.5;
   --pointer-from-left: 0.5;
-  --card-opacity: 0;
   --rotate-x: 0deg;
   --rotate-y: 0deg;
   --background-x: 50%;
   --background-y: 50%;
+  --card-opacity: 0;
   --grain: none;
-  --icon: none;
-  --behind-gradient: none;
-  --behind-glow-color: rgba(125, 190, 255, 0.67);
-  --behind-glow-size: 25%;
-  --inner-gradient: none;
-  --sunpillar-1: hsl(210, 10%, 90%);
-  --sunpillar-2: hsl(210, 10%, 80%);
-  --sunpillar-3: hsl(210, 10%, 90%);
-  --sunpillar-4: hsl(210, 10%, 75%);
-  --sunpillar-5: hsl(210, 10%, 85%);
-  --sunpillar-6: hsl(210, 10%, 95%);
-  --sunpillar-clr-1: var(--sunpillar-1);
-  --sunpillar-clr-2: var(--sunpillar-2);
-  --sunpillar-clr-3: var(--sunpillar-3);
-  --sunpillar-clr-4: var(--sunpillar-4);
-  --sunpillar-clr-5: var(--sunpillar-5);
-  --sunpillar-clr-6: var(--sunpillar-6);
-  /* One design pixel of the card. Phones shrink it so the wide layout fits. */
-  --u: 1px;
-  --card-radius: calc(30 * var(--u));
+  --behind-glow-color: rgba(234, 146, 22, 0.35);
+
+  --card-width: min(calc(100vw - 32px), 400px);
+  --card-radius: 28px;
+  --card-pad: clamp(20px, 6vw, 28px);
+  --line: rgba(255, 255, 255, 0.09);
+  --text-soft: rgba(255, 255, 255, 0.66);
 }
 
+/* ---------- Tilt and flip ---------- */
+
 .pc-card-wrapper {
-  perspective: 1200px;
-  transform: translate3d(0, 0, 0.1px);
   position: relative;
+  perspective: 1400px;
   touch-action: pan-y;
 }
 
+/* Warm light that follows the pointer, behind the card. */
 .pc-behind {
   position: absolute;
-  inset: 0;
+  inset: 8%;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(circle at var(--pointer-x) var(--pointer-y),
-      var(--behind-glow-color) 0%,
-      transparent var(--behind-glow-size));
-  filter: blur(50px) saturate(1.1);
-  opacity: calc(0.8 * var(--card-opacity));
-  transition: opacity 200ms ease;
+  background: radial-gradient(circle at var(--pointer-x) var(--pointer-y), var(--behind-glow-color) 0%, transparent 60%);
+  filter: blur(60px);
+  opacity: calc(0.7 * var(--card-opacity));
+  transition: opacity 300ms ease;
 }
 
 .pc-card-wrapper:hover,
@@ -57,67 +50,65 @@
   --card-opacity: 1;
 }
 
+/* No transform at rest, so text renders on whole pixels and stays sharp. */
 .pc-card-shell {
   position: relative;
   z-index: 1;
-  transform-style: preserve-3d;
-  transition: transform 1s ease;
-  transform: translateZ(0) rotateX(0deg) rotateY(0deg);
+  transition: transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.pc-card-shell:hover,
-.pc-card-shell.active,
 .pc-card-wrapper:hover .pc-card-shell,
-.pc-card-wrapper.active .pc-card-shell {
+.pc-card-wrapper.active .pc-card-shell,
+.pc-card-shell.active {
   transition: none;
-  transform: translateZ(0) rotateX(var(--rotate-y)) rotateY(var(--rotate-x));
+  transform: rotateX(calc(var(--rotate-y) * 0.35)) rotateY(calc(var(--rotate-x) * 0.35));
 }
 
 .pc-card-shell.entering {
   transition: transform 180ms ease-out;
 }
 
+/* Both faces share one grid cell, so the card is as tall as its longer side. */
 .pc-card-flipper {
-  position: relative;
-  width: 100%;
-  height: 100%;
+  display: grid;
   transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.34, 1.25, 0.64, 1);
+  transition: transform 0.75s cubic-bezier(0.34, 1.2, 0.64, 1);
 }
 
 .pc-card-flipper.is-flipped {
   transform: rotateY(180deg);
 }
 
+/* ---------- Card surface ---------- */
+
 .pc-card {
-  width: 90vw;
-  max-width: 650px;
-  display: grid;
-  aspect-ratio: 1.8;
-  border-radius: var(--card-radius);
+  grid-area: 1 / 1;
   position: relative;
-  background-blend-mode: color-dodge, normal, normal, normal;
-  box-shadow: rgba(0, 0, 0, 0.8) calc((var(--pointer-from-left) * 10px) - 3px) calc((var(--pointer-from-top) * 20px) - 6px) 20px -5px;
-  background: rgba(10, 26, 27, 0.4);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  width: var(--card-width);
+  box-sizing: border-box;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  background:
+    radial-gradient(120% 70% at 0% 0%, rgba(var(--accent-rgb), 0.1), transparent 55%),
+    linear-gradient(165deg, rgba(34, 54, 53, 0.78) 0%, rgba(13, 31, 31, 0.86) 50%, rgba(6, 18, 18, 0.94) 100%);
   border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 40px 80px -30px rgba(0, 0, 0, 0.75),
+    0 12px 30px -12px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  overflow: hidden;
-}
-
-.pc-card-front {
-  transform: rotateY(0deg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 .pc-card-back {
-  position: absolute;
-  inset: 0;
   transform: rotateY(180deg);
   /* Not rendered until flipped; the delay keeps it visible while flipping back. */
   visibility: hidden;
-  transition: visibility 0s linear 0.7s;
+  transition: visibility 0s linear 0.75s;
 }
 
 .pc-card-flipper.is-flipped .pc-card-back {
@@ -125,300 +116,125 @@
   transition-delay: 0s;
 }
 
-.pc-card * {
-  display: grid;
-  grid-area: 1/-1;
-  /* Inner layers sit inside the 1px border, so their corners are 1px tighter. */
-  border-radius: calc(var(--card-radius) - 1px);
-  pointer-events: none;
-}
-
-.pc-inside {
-  inset: 0;
+/* Matte sheen: one soft band of light that drifts with the pointer,
+   over a fine grain. Brushed metal, not a hologram. */
+.pc-sheen {
   position: absolute;
-  background-image: var(--inner-gradient);
-  background-color: rgba(0, 0, 0, 0.1);
-  transform: none;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.055) 42%,
+    rgba(255, 236, 205, 0.08) 50%,
+    rgba(255, 255, 255, 0.04) 58%,
+    transparent 75%
+  );
+  background-size: 250% 250%;
+  background-position: var(--background-x) var(--background-y);
+  opacity: calc(0.55 + 0.45 * var(--card-opacity));
+  transition: opacity 400ms ease;
 }
 
-.pc-shine {
-  mask-image: var(--icon);
-  mask-mode: luminance;
-  mask-repeat: repeat;
-  mask-size: 20px;
-  mask-position: center;
-  transition: filter 0.8s ease;
-  filter: brightness(0.9) contrast(1.1) saturate(0.1) opacity(0.3);
-  animation: holo-bg 45s linear infinite;
-  animation-play-state: running;
-  mix-blend-mode: soft-light;
-}
-
-.pc-shine,
-.pc-shine::after {
-  --space: 5%;
-  --angle: -45deg;
-  transform: translate3d(0, 0, 1px);
-  overflow: hidden;
-  z-index: 3;
-  background: transparent;
-  background-size: cover;
-  background-position: center;
-  background-image:
-    repeating-linear-gradient(0deg,
-      var(--sunpillar-clr-1) calc(var(--space) * 1),
-      var(--sunpillar-clr-2) calc(var(--space) * 2),
-      var(--sunpillar-clr-3) calc(var(--space) * 3),
-      var(--sunpillar-clr-4) calc(var(--space) * 4),
-      var(--sunpillar-clr-5) calc(var(--space) * 5),
-      var(--sunpillar-clr-6) calc(var(--space) * 6),
-      var(--sunpillar-clr-1) calc(var(--space) * 7)),
-    repeating-linear-gradient(var(--angle),
-      #071616 0%,
-      hsl(180, 10%, 60%) 3.8%,
-      hsl(180, 29%, 66%) 4.5%,
-      hsl(180, 10%, 60%) 5.2%,
-      #071616 10%,
-      #071616 12%),
-    radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y),
-      hsla(0, 0%, 0%, 0.1) 12%,
-      hsla(0, 0%, 0%, 0.15) 20%,
-      hsla(0, 0%, 0%, 0.25) 120%);
-  background-position:
-    0 var(--background-y),
-    var(--background-x) var(--background-y),
-    center;
-  background-blend-mode: color, hard-light;
-  background-size:
-    500% 500%,
-    300% 300%,
-    200% 200%;
-  background-repeat: repeat;
-}
-
-.pc-shine::before,
-.pc-shine::after {
+.pc-sheen::after {
   content: '';
-  background-position: center;
-  background-size: cover;
-  grid-area: 1/1;
-  opacity: 0;
-  transition: opacity 0.8s ease;
-}
-
-.pc-card:hover .pc-shine,
-.pc-card.active .pc-shine {
-  filter: brightness(0.85) contrast(1.5) saturate(0.5);
-  animation-play-state: paused;
-}
-
-.pc-card:hover .pc-shine::before,
-.pc-card.active .pc-shine::before,
-.pc-card:hover .pc-shine::after,
-.pc-card.active .pc-shine::after {
-  opacity: 1;
-}
-
-.pc-shine::before {
-  background-image:
-    linear-gradient(45deg,
-      var(--sunpillar-4),
-      var(--sunpillar-5),
-      var(--sunpillar-6),
-      var(--sunpillar-1),
-      var(--sunpillar-2),
-      var(--sunpillar-3)),
-    radial-gradient(circle at var(--pointer-x) var(--pointer-y), hsl(0, 0%, 70%) 0%, hsla(0, 0%, 30%, 0.2) 90%),
-    var(--grain);
-  background-size:
-    250% 250%,
-    100% 100%,
-    220px 220px;
-  background-position:
-    var(--pointer-x) var(--pointer-y),
-    center,
-    calc(var(--pointer-x) * 0.01) calc(var(--pointer-y) * 0.01);
-  background-blend-mode: color-dodge;
-  filter: brightness(calc(2 - var(--pointer-from-center))) contrast(calc(var(--pointer-from-center) + 2)) saturate(calc(0.5 + var(--pointer-from-center)));
-  mix-blend-mode: luminosity;
-}
-
-.pc-shine::after {
-  background-position:
-    0 var(--background-y),
-    calc(var(--background-x) * 0.4) calc(var(--background-y) * 0.5),
-    center;
-  background-size:
-    200% 300%,
-    700% 700%,
-    100% 100%;
-  mix-blend-mode: difference;
-  filter: brightness(0.8) contrast(1.5);
-}
-
-.pc-glare {
-  transform: translate3d(0, 0, 1.1px);
-  overflow: hidden;
-  background-image: radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y),
-      hsl(36, 25%, 80%) 12%,
-      hsla(180, 30%, 20%, 0.8) 90%);
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--grain);
+  background-size: 180px 180px;
+  opacity: 0.07;
   mix-blend-mode: overlay;
-  filter: brightness(0.9) contrast(1.1);
-  z-index: 4;
 }
 
-/* Split Layout Styles */
-.pc-split-layout {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  height: 100%;
+/* ---------- Shared content ---------- */
+
+.pc-face {
   position: relative;
-  z-index: 5;
-  padding: calc(26 * var(--u)) calc(30 * var(--u));
-  box-sizing: border-box;
-  align-items: center;
-  justify-content: center;
-  gap: calc(22 * var(--u));
-  mix-blend-mode: normal;
-}
-
-/* Left Column: Branding */
-.pc-col-left {
-  flex: 0 0 27%;
-  min-width: 0;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+  height: 100%;
+  box-sizing: border-box;
+  padding: var(--card-pad);
 }
 
-.pc-logo-container {
-  width: calc(84 * var(--u));
-  height: calc(84 * var(--u));
-  margin-bottom: calc(12 * var(--u));
+.pc-brand-row {
   display: flex;
   align-items: center;
-  justify-content: center;
+  gap: 12px;
 }
 
 .pc-brand-logo {
-  width: 100%;
-  height: 100%;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
   object-fit: contain;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
 }
 
 .pc-brand-text {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  gap: 2px;
+  min-width: 0;
 }
 
 .pc-company-name {
-  display: block;
   font-family: "JetBrains Mono", "Fira Code", monospace;
-  font-size: calc(25 * var(--u));
+  font-size: 17px;
   font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.1;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
   color: #fff;
 }
 
 .pc-company-tagline {
-  display: block;
-  margin-top: calc(6 * var(--u));
-  font-size: calc(11 * var(--u));
-  line-height: 1.35;
-  color: rgba(255, 255, 255, 0.78);
-}
-
-.pc-dpiit-badge {
-  display: block;
-  margin-top: calc(10 * var(--u));
-  padding: calc(3 * var(--u)) calc(9 * var(--u));
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 9999px;
-  font-size: calc(9.5 * var(--u));
+  font-size: 12px;
   line-height: 1.3;
-  color: rgba(255, 255, 255, 0.8);
-  white-space: nowrap;
+  color: var(--text-soft);
 }
 
-/* Separator Line between Left and Right Columns */
-.pc-separator {
-  display: block;
-  width: 1px;
-  height: 65%;
-  background: linear-gradient(to bottom,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.22) 20%,
-      rgba(255, 255, 255, 0.22) 80%,
-      rgba(255, 255, 255, 0) 100%);
-  align-self: center;
-  opacity: 0.8;
-  flex-shrink: 0;
-}
+/* ---------- Front ---------- */
 
-/* Right Column: Details */
-.pc-col-right {
-  flex: 1;
-  min-width: 0;
+/* The person sits low; spare height opens up under the brand row. */
+.pc-person {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: stretch;
-  text-align: left;
-  gap: calc(16 * var(--u));
-}
-
-.pc-person-info {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: calc(14 * var(--u));
-}
-
-.pc-person-text {
-  display: flex;
-  flex-direction: column;
-  gap: calc(5 * var(--u));
-  min-width: 0;
+  align-items: flex-start;
+  margin-top: auto;
+  padding-top: clamp(36px, 7vh, 64px);
 }
 
 /* Round portrait on a deep teal disc, with a fine amber ring. */
 .pc-portrait {
   display: block;
-  flex-shrink: 0;
-  width: calc(58 * var(--u));
-  height: calc(58 * var(--u));
+  width: 80px;
+  height: 80px;
   border-radius: 50%;
   object-fit: cover;
   background: radial-gradient(circle at 50% 40%, #1d3a38 0%, #0b2020 70%);
   box-shadow:
-    0 0 0 1px rgba(var(--accent-rgb), 0.55),
-    0 0 0 4px rgba(7, 22, 22, 0.6),
-    0 8px 20px rgba(0, 0, 0, 0.45);
+    0 0 0 1px rgba(var(--accent-rgb), 0.6),
+    0 0 0 5px rgba(7, 22, 22, 0.55),
+    0 10px 24px rgba(0, 0, 0, 0.45);
 }
 
-/* Type system: serif for the person, mono for the brand voice (matches
-   astriorb.com), Inter for everything you read or tap. */
 .pc-person-name {
-  margin: 0;
+  margin: 18px 0 0;
   font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
-  font-size: calc(36 * var(--u));
+  font-size: clamp(40px, 11.5vw, 48px);
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 0.98;
   letter-spacing: -0.005em;
   color: #fff;
-  white-space: nowrap;
 }
 
 .pc-person-role {
-  margin: 0;
+  margin: 10px 0 0;
   font-family: "JetBrains Mono", "Fira Code", monospace;
-  font-size: calc(10.5 * var(--u));
+  font-size: 11.5px;
   font-weight: 500;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -426,44 +242,54 @@
 }
 
 .pc-contact-info {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(8 * var(--u));
+  display: flex;
+  flex-direction: column;
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
 }
 
 .pc-contact-item {
-  grid-area: auto;
+  position: relative;
   display: flex;
   align-items: center;
-  gap: calc(8 * var(--u));
-  position: relative;
-  box-sizing: border-box;
-  min-height: calc(38 * var(--u));
-  padding: 0 calc(12 * var(--u));
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(calc(4 * var(--u)));
-  -webkit-backdrop-filter: blur(calc(4 * var(--u)));
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
-  color: #fff;
-  font-size: calc(12.5 * var(--u));
+  gap: 14px;
+  min-height: 54px;
+  padding: 0 4px 0 2px;
+  border-bottom: 1px solid var(--line);
+  color: rgba(255, 255, 255, 0.94);
+  font-size: 15px;
   text-decoration: none;
-  transition: all 0.2s ease;
-  pointer-events: auto;
-  cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
-/* Extends the tap area into the gap between rows without changing the look. */
-.pc-contact-item::after {
-  content: '';
-  position: absolute;
-  inset: calc(-4 * var(--u)) 0;
+.pc-contact-item:last-child {
+  border-bottom: 0;
 }
 
-.pc-contact-item span {
-  border-radius: 0;
-  display: block;
+.pc-contact-item:hover {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.035), transparent 80%);
+}
+
+.pc-contact-item:active {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Icon sits on a small tile. */
+.pc-contact-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  padding: 9px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.1);
+  border: 1px solid rgba(var(--accent-rgb), 0.18);
+}
+
+.pc-contact-label {
+  display: flex;
+  flex-direction: column;
   flex: 1;
   min-width: 0;
   overflow: hidden;
@@ -471,159 +297,94 @@
   white-space: nowrap;
 }
 
-.pc-contact-item:hover {
-  transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.2);
-  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
-}
-
-.pc-contact-icon {
-  width: calc(15 * var(--u));
-  height: calc(15 * var(--u));
-  flex-shrink: 0;
-  color: var(--accent);
-}
-
-@keyframes holo-bg {
-  0% {
-    background-position: 0% 0%;
-  }
-
-  100% {
-    background-position: 100% 100%;
-  }
-}
-
-/* ========================================
-   Back Side Layout
-   ======================================== */
-.pc-back-layout {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: calc(8 * var(--u));
-  padding: calc(18 * var(--u)) calc(28 * var(--u)) calc(14 * var(--u));
-  height: 100%;
-  box-sizing: border-box;
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-}
-
-.pc-back-brand {
-  display: flex;
-  align-items: center;
-  gap: calc(10 * var(--u));
-}
-
-.pc-back-logo {
-  width: calc(32 * var(--u));
-  height: calc(32 * var(--u));
-  object-fit: contain;
-}
-
-.pc-back-brand-text {
-  display: flex;
-  flex-direction: column;
-  gap: calc(1 * var(--u));
-  text-align: left;
-}
-
-.pc-back-brand-name {
-  display: block;
+/* Where a link goes, under what it is: "LinkedIn" over the handle. */
+.pc-contact-detail {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 1px;
   font-family: "JetBrains Mono", "Fira Code", monospace;
-  font-size: calc(16 * var(--u));
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
 }
 
-.pc-back-brand-tagline {
-  display: block;
-  font-size: calc(10.5 * var(--u));
-  line-height: 1.25;
-  color: rgba(255, 255, 255, 0.75);
+/* Marks links that leave the card. */
+.pc-contact-out {
+  flex-shrink: 0;
+  color: rgba(255, 255, 255, 0.3);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.pc-contact-item:hover .pc-contact-out {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+/* ---------- Back ---------- */
+
+.pc-back-face {
+  gap: 16px;
+}
+
+.pc-brand-row-small .pc-brand-logo {
+  width: 34px;
+  height: 34px;
+}
+
+.pc-brand-row-small .pc-company-name {
+  font-size: 15px;
 }
 
 .pc-back-oneliner {
-  display: block;
-  margin: 0;
+  margin: 4px 0 0;
   font-family: "Instrument Serif", Georgia, "Times New Roman", serif;
-  font-size: calc(21 * var(--u));
-  line-height: 1.2;
+  font-size: clamp(24px, 7vw, 28px);
+  line-height: 1.12;
   color: #fff;
-}
-
-.pc-back-more {
-  display: inline-flex;
-  align-items: center;
-  gap: calc(4 * var(--u));
-  justify-self: start;
-  width: fit-content;
-  margin-top: calc(2 * var(--u));
-  font-size: calc(11 * var(--u));
-  font-weight: 600;
-  color: var(--accent);
-  text-decoration: none;
-  pointer-events: auto;
-  border-radius: 0;
-}
-
-.pc-back-more:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .pc-back-products {
   display: flex;
   flex-direction: column;
-  gap: calc(5 * var(--u));
+  gap: 8px;
 }
 
 .pc-back-heading {
-  display: block;
   margin: 0;
   font-family: "JetBrains Mono", "Fira Code", monospace;
-  font-size: calc(10 * var(--u));
+  font-size: 10.5px;
   font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  line-height: 1.2;
   color: var(--accent);
 }
 
 .pc-product-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: calc(7 * var(--u)) calc(16 * var(--u));
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .pc-product {
-  grid-area: auto;
   display: flex;
   flex-direction: column;
-  gap: calc(2 * var(--u));
-  min-width: 0;
+  gap: 2px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
 }
 
 .pc-product-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: calc(6 * var(--u));
+  gap: 8px;
 }
 
 .pc-product-name {
-  display: block;
-  font-size: calc(12.5 * var(--u));
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.25;
-  color: #ffffff;
+  color: #fff;
   white-space: nowrap;
 }
 
@@ -631,18 +392,16 @@
   position: relative;
   text-decoration: underline;
   text-decoration-color: rgba(255, 255, 255, 0.35);
-  text-underline-offset: calc(2 * var(--u));
-  pointer-events: auto;
+  text-underline-offset: 3px;
 }
 
 .pc-status {
-  display: block;
-  padding: calc(1 * var(--u)) calc(7 * var(--u));
+  padding: 1px 8px;
   border: 1px solid;
   border-radius: 9999px;
-  font-size: calc(9.5 * var(--u));
+  font-size: 11px;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.5;
   white-space: nowrap;
 }
 
@@ -667,9 +426,9 @@
 .pc-status-link {
   position: relative;
   text-decoration: none;
-  pointer-events: auto;
 }
 
+/* Bigger tap areas without changing the look. */
 .pc-status-link::after,
 .pc-product-link::after {
   content: '';
@@ -678,345 +437,53 @@
 }
 
 .pc-product-desc {
-  display: block;
   margin: 0;
-  font-size: calc(10.5 * var(--u));
-  line-height: 1.3;
-  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.pc-back-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  min-height: 40px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.pc-back-more:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .pc-back-footer {
   display: flex;
-  border-radius: 0;
-  align-items: center;
-  justify-content: space-between;
-  gap: calc(12 * var(--u));
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  padding-top: calc(7 * var(--u));
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.pc-dpiit-badge {
+  margin-bottom: 4px;
+  padding: 2px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .pc-back-address,
 .pc-back-legal {
-  display: block;
-  font-size: calc(9.5 * var(--u));
+  font-size: 11.5px;
   font-style: normal;
-  line-height: 1.3;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.pc-back-legal {
-  flex-shrink: 0;
-  white-space: nowrap;
-}
-
-/* ========================================
-   Tablet (641px - 768px)
-   ======================================== */
-@media (max-width: 768px) and (min-width: 641px) {
-  .pc-card {
-    width: 92vw;
-    max-width: 580px;
-  }
-
-  .pc-split-layout {
-    padding: 20px;
-    gap: 14px;
-  }
-
-  .pc-logo-container {
-    width: 68px;
-    height: 68px;
-    margin-bottom: 8px;
-  }
-
-  .pc-company-name {
-    font-size: 21px;
-  }
-
-  .pc-person-name {
-    font-size: 32px;
-  }
-
-  .pc-contact-item {
-    font-size: 12px;
-    padding: 0 10px;
-    gap: 6px;
-  }
-
-  .pc-back-layout {
-    padding: 14px 20px 10px;
-    gap: 5px;
-  }
-}
-
-/* ========================================
-   Phones (<= 640px): a portrait card, built for the screen it is opened on
-   ======================================== */
-@media (max-width: 640px) {
-  :root {
-    --u: 1px;
-    --card-radius: 26px;
-  }
-
-  /* A tall card swings a long way; a gentler tilt keeps the text steady. */
-  .pc-card-shell:hover,
-  .pc-card-shell.active,
-  .pc-card-wrapper:hover .pc-card-shell,
-  .pc-card-wrapper.active .pc-card-shell {
-    transform: translateZ(0) rotateX(calc(var(--rotate-y) * 0.35)) rotateY(calc(var(--rotate-x) * 0.35));
-  }
-
-  /* Both faces share one grid cell, so the card is as tall as its longer side. */
-  .pc-card-flipper {
-    display: grid;
-  }
-
-  .pc-card {
-    grid-area: 1 / 1;
-    width: min(calc(100vw - 32px), 420px);
-    max-width: none;
-    aspect-ratio: auto;
-    -webkit-text-size-adjust: 100%;
-    text-size-adjust: 100%;
-  }
-
-  .pc-card-back {
-    position: relative;
-    inset: auto;
-  }
-
-  /* Content sets the height here instead of a fixed card ratio. */
-  .pc-inside {
-    position: relative;
-  }
-
-  /* ---------- Front ---------- */
-  .pc-split-layout {
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    gap: 0;
-    padding: 22px 22px 14px;
-  }
-
-  /* Brand becomes a quiet header row. */
-  .pc-col-left {
-    flex: none;
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 12px;
-    text-align: left;
-  }
-
-  .pc-logo-container {
-    width: 44px;
-    height: 44px;
-    margin: 0;
-  }
-
-  .pc-brand-text {
-    align-items: flex-start;
-    gap: 2px;
-  }
-
-  .pc-company-name {
-    font-size: 18px;
-  }
-
-  .pc-company-tagline {
-    margin: 0;
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.68);
-  }
-
-  .pc-dpiit-badge {
-    margin-top: 6px;
-    padding: 2px 9px;
-    font-size: 10.5px;
-  }
-
-  .pc-separator {
-    display: none;
-  }
-
-  /* The name is the hero. It sits low, so any extra height (the back side
-     can be taller) opens up under the brand row instead of below the list. */
-  .pc-split-layout::before {
-    content: '';
-    flex: 1 0 40px;
-  }
-
-  .pc-col-left {
-    order: -1;
-  }
-
-  .pc-col-right {
-    flex: none;
-    gap: 22px;
-  }
-
-  .pc-person-info {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 18px;
-  }
-
-  .pc-person-text {
-    gap: 8px;
-  }
-
-  .pc-portrait {
-    width: 84px;
-    height: 84px;
-  }
-
-  .pc-person-name {
-    font-size: clamp(40px, 12.5vw, 50px);
-    line-height: 0.98;
-    white-space: normal;
-  }
-
-  .pc-person-role {
-    font-size: 11.5px;
-  }
-
-  /* Contacts read as a list, not a set of equal pills. */
-  .pc-contact-info {
-    grid-template-columns: 1fr;
-    gap: 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 0;
-  }
-
-  .pc-contact-whatsapp {
-    display: none;
-  }
-
-  .pc-contact-item {
-    min-height: 54px;
-    padding: 0 2px;
-    gap: 14px;
-    border: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 0;
-    background: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    box-shadow: none;
-    font-size: 15.5px;
-    color: rgba(255, 255, 255, 0.94);
-  }
-
-  .pc-contact-item:last-child {
-    border-bottom: 0;
-  }
-
-  .pc-contact-item::after {
-    inset: 0;
-  }
-
-  .pc-contact-item:hover {
-    transform: none;
-    background: none;
-    box-shadow: none;
-  }
-
-  .pc-contact-item:active {
-    background: rgba(255, 255, 255, 0.04);
-  }
-
-  /* Icon sits on a small tile. */
-  .pc-contact-icon {
-    width: 34px;
-    height: 34px;
-    padding: 9px;
-    box-sizing: border-box;
-    border-radius: 10px;
-    background: rgba(var(--accent-rgb), 0.1);
-    border: 1px solid rgba(var(--accent-rgb), 0.18);
-  }
-
-  /* ---------- Back ---------- */
-  .pc-back-layout {
-    position: relative;
-    inset: auto;
-    justify-content: flex-start;
-    gap: 18px;
-    padding: 22px;
-  }
-
-  .pc-back-logo {
-    width: 36px;
-    height: 36px;
-  }
-
-  .pc-back-brand-name {
-    font-size: 17px;
-  }
-
-  .pc-back-brand-tagline {
-    font-size: 12px;
-  }
-
-  .pc-back-oneliner {
-    font-size: 26px;
-    line-height: 1.15;
-  }
-
-  .pc-back-more {
-    min-height: 40px;
-    font-size: 13.5px;
-  }
-
-  .pc-back-products {
-    gap: 10px;
-  }
-
-  .pc-back-heading {
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .pc-product-list {
-    grid-template-columns: 1fr;
-    gap: 0;
-    border-radius: 0;
-  }
-
-  .pc-product {
-    gap: 3px;
-    padding: 11px 0;
-    border-top: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 0;
-  }
-
-  .pc-product-name {
-    font-size: 15px;
-  }
-
-  .pc-status {
-    padding: 1px 8px;
-    font-size: 11px;
-  }
-
-  .pc-product-desc {
-    font-size: 13px;
-    line-height: 1.4;
-    color: rgba(255, 255, 255, 0.7);
-  }
-
-  .pc-back-footer {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    padding-top: 12px;
-  }
-
-  .pc-back-address,
-  .pc-back-legal {
-    font-size: 11.5px;
-    color: rgba(255, 255, 255, 0.6);
-  }
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.58);
 }

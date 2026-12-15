@@ -1,0 +1,127 @@
+<!doctype html>
+<!--
+  Source of public/og-image.jpg, the 1200x630 picture WhatsApp, LinkedIn and
+  others show when the card's link is shared. Render it with design/og/render.sh.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face { font-family: "Instrument Serif"; src: url("../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url("../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url("../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 400; src: url("../../node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2") format("woff2"); }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+
+  body {
+    position: relative;
+    font-family: Inter, sans-serif;
+    color: #fff;
+    background:
+      radial-gradient(55% 60% at 22% 50%, rgba(234, 146, 22, 0.16), transparent 70%),
+      radial-gradient(70% 70% at 90% 110%, rgba(38, 112, 106, 0.3), transparent 70%),
+      radial-gradient(120% 100% at 50% 40%, #0c2020 0%, #061313 75%);
+  }
+
+  /* Orbit rings, as on the card's page. */
+  .orbit {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    border-radius: 50%;
+    translate: -50% -50%;
+  }
+  .orbit-a { width: 1700px; height: 560px; rotate: -12deg; border: 1.5px solid rgba(255, 255, 255, 0.08); }
+  .orbit-b { width: 1150px; height: 380px; rotate: 168deg; border: 1.5px solid rgba(234, 146, 22, 0.16); }
+  .planet {
+    position: absolute;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #ea9216;
+    box-shadow: 0 0 18px 4px rgba(234, 146, 22, 0.55);
+  }
+
+  .wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 64px;
+    height: 100%;
+    padding: 0 88px;
+  }
+
+  .portrait {
+    flex-shrink: 0;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, #1f3e3c 0%, #0b2020 70%);
+    box-shadow:
+      0 0 0 2px rgba(234, 146, 22, 0.75),
+      0 0 0 14px rgba(7, 22, 22, 0.6),
+      0 0 0 15px rgba(255, 255, 255, 0.06),
+      0 40px 80px -20px rgba(0, 0, 0, 0.8);
+    object-fit: cover;
+  }
+
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 46px; height: 46px; }
+  .brand span { font-family: "JetBrains Mono"; font-weight: 700; font-size: 26px; letter-spacing: -0.02em; }
+
+  h1 {
+    margin: 34px 0 0;
+    font-family: "Instrument Serif";
+    font-weight: 400;
+    font-size: 104px;
+    line-height: 0.95;
+    letter-spacing: -0.005em;
+  }
+
+  .role {
+    margin-top: 22px;
+    font-family: "JetBrains Mono";
+    font-weight: 500;
+    font-size: 21px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #ea9216;
+  }
+
+  .url {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 40px;
+    padding: 12px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.04);
+    font-family: "JetBrains Mono";
+    font-weight: 500;
+    font-size: 21px;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  .url::before {
+    content: "";
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 10px rgba(52, 211, 153, 0.7);
+  }
+</style>
+</head>
+<body>
+  <div class="orbit orbit-a"></div>
+  <div class="orbit orbit-b"><span class="planet" style="left: 30%; top: -4px; width: 7px; height: 7px"></span></div>
+
+  <main class="wrap">
+    <img class="portrait" src="../../public/portrait.webp" alt="" />
+    <div>
+      <div class="brand"><img src="../../src/assets/logo.svg" alt="" /><span>AstriOrb</span></div>
+      <h1>Mohammed Hashim</h1>
+      <div class="role">Founder &amp; Managing Director</div>
+      <div class="url">card.astriorb.com</div>
+    </div>
+  </main>
+</body>
+</html>

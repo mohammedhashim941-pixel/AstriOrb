@@ -14,7 +14,9 @@ export const PERSON = {
   whatsapp: `https://wa.me/918848953850?text=${encodeURIComponent('Hi Hashim, we met ...')}`,
   email: 'hashim@astriorb.com',
   portfolio: 'https://hashim.astriorb.com',
-  linkedin: 'https://www.linkedin.com/in/mohammed-hashim-astriorb/'
+  portfolioDisplay: 'hashim.astriorb.com',
+  linkedin: 'https://www.linkedin.com/in/mohammed-hashim-astriorb/',
+  linkedinDisplay: 'in/mohammed-hashim-astriorb'
 };
 
 export const COMPANY = {

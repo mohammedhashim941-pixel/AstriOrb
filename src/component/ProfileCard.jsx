@@ -1,12 +1,10 @@
 
 import React, { useEffect, useRef, useCallback, useMemo, useState } from 'react';
-import { Phone, Mail, Globe, MessageCircle, Briefcase, Linkedin, ArrowUpRight } from 'lucide-react';
+import { Phone, Mail, Globe, Briefcase, Linkedin, ArrowUpRight } from 'lucide-react';
 import { COMPANY, PERSON, PRODUCTS } from '../data/card';
 import { triggerHaptic } from '../utils/vcard';
 import { track } from '../utils/analytics';
 import './ProfileCard.css';
-
-const DEFAULT_INNER_GRADIENT = 'linear-gradient(145deg,#60496e8c 0%,#71C4FF44 100%)';
 
 // Check if device is mobile
 const isMobileDevice = () => {
@@ -29,12 +27,9 @@ const adjust = (v, fMin, fMax, tMin, tMax) => round(tMin + ((tMax - tMin) * (v -
 
 const ProfileCardComponent = ({
     avatarUrl,
-    iconUrl,
     grainUrl,
-    innerGradient,
     behindGlowEnabled = true,
     behindGlowColor,
-    behindGlowSize,
     className = '',
     enableTilt = true,
     enableMobileTilt = false,
@@ -330,23 +325,19 @@ const ProfileCardComponent = ({
 
     const cardStyle = useMemo(
         () => ({
-            '--icon': iconUrl ? `url(${iconUrl})` : 'none',
             '--grain': grainUrl ? `url(${grainUrl})` : 'none',
-            '--inner-gradient': innerGradient ?? DEFAULT_INNER_GRADIENT,
-            '--behind-glow-color': behindGlowColor ?? 'rgba(125, 190, 255, 0.67)',
-            '--behind-glow-size': behindGlowSize ?? '50%'
+            '--behind-glow-color': behindGlowColor ?? 'rgba(234, 146, 22, 0.35)'
         }),
-        [iconUrl, grainUrl, innerGradient, behindGlowColor, behindGlowSize]
+        [grainUrl, behindGlowColor]
     );
 
+    // WhatsApp lives in the action bar, so the card lists the other ways in.
     const contactRows = [
         { id: 'phone', icon: Phone, href: `tel:${PERSON.phone}`, label: PERSON.phoneDisplay, ariaLabel: `Call ${PERSON.phoneDisplay}`, event: 'call_click' },
-        // Phones show WhatsApp in the bottom action bar, so this row is hidden there.
-        { id: 'whatsapp', icon: MessageCircle, href: PERSON.whatsapp, label: 'WhatsApp', external: true, event: 'whatsapp_click' },
         { id: 'email', icon: Mail, href: `mailto:${PERSON.email}`, label: PERSON.email, ariaLabel: `Email ${PERSON.email}`, event: 'email_click' },
-        { id: 'website', icon: Globe, href: COMPANY.website, label: COMPANY.websiteDisplay, external: true },
-        { id: 'portfolio', icon: Briefcase, href: PERSON.portfolio, label: 'Portfolio', external: true },
-        { id: 'linkedin', icon: Linkedin, href: PERSON.linkedin, label: 'LinkedIn', external: true }
+        { id: 'website', icon: Globe, href: COMPANY.website, label: COMPANY.websiteDisplay, ariaLabel: `${COMPANY.brand} website`, external: true },
+        { id: 'portfolio', icon: Briefcase, href: PERSON.portfolio, label: 'Portfolio', detail: PERSON.portfolioDisplay, ariaLabel: 'Portfolio', external: true },
+        { id: 'linkedin', icon: Linkedin, href: PERSON.linkedin, label: 'LinkedIn', detail: PERSON.linkedinDisplay, ariaLabel: 'LinkedIn profile', external: true }
     ];
 
     const { street, city, region, postalCode, country } = COMPANY.address;
@@ -358,125 +349,113 @@ const ProfileCardComponent = ({
                 <div className={`pc-card-flipper ${isFlipped ? 'is-flipped' : ''}`}>
                     {/* FRONT SIDE */}
                     <section className="pc-card pc-card-front" inert={isFlipped}>
-                        <div className="pc-inside">
-                            <div className="pc-shine" />
-                            <div className="pc-glare" />
-
-                            <div className="pc-split-layout">
-                                <div className="pc-col-left">
-                                    <div className="pc-logo-container">
-                                        <img src={avatarUrl} alt="AstriOrb logo" className="pc-brand-logo" />
-                                    </div>
-                                    <div className="pc-brand-text">
-                                        <span className="pc-company-name">{COMPANY.brand}</span>
-                                        <span className="pc-company-tagline">{COMPANY.tagline}</span>
-                                        <span className="pc-dpiit-badge">{COMPANY.recognition}</span>
-                                    </div>
+                        <div className="pc-sheen" aria-hidden="true" />
+                        <div className="pc-face">
+                            <header className="pc-brand-row">
+                                <img src={avatarUrl} alt="AstriOrb logo" className="pc-brand-logo" />
+                                <div className="pc-brand-text">
+                                    <span className="pc-company-name">{COMPANY.brand}</span>
+                                    <span className="pc-company-tagline">{COMPANY.tagline}</span>
                                 </div>
+                            </header>
 
-                                <div className="pc-separator"></div>
-
-                                <div className="pc-col-right">
-                                    <div className="pc-person-info">
-                                        <img
-                                            src={PERSON.photo}
-                                            alt={PERSON.fullName}
-                                            className="pc-portrait"
-                                            width="384"
-                                            height="384"
-                                            decoding="async"
-                                        />
-                                        <div className="pc-person-text">
-                                            <h1 className="pc-person-name">{PERSON.fullName}</h1>
-                                            <p className="pc-person-role">{PERSON.title}</p>
-                                        </div>
-                                    </div>
-
-                                    <div className="pc-contact-info">
-                                        {contactRows.map(({ id, icon, href, label, ariaLabel, external, event }) => (
-                                            <a
-                                                key={id}
-                                                href={href}
-                                                className={`pc-contact-item pc-contact-${id}`}
-                                                aria-label={ariaLabel}
-                                                {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
-                                                onClick={() => {
-                                                    triggerHaptic(15);
-                                                    if (event) track(event);
-                                                }}
-                                            >
-                                                {React.createElement(icon, { size: 15, className: 'pc-contact-icon', 'aria-hidden': true })}
-                                                <span>{label}</span>
-                                            </a>
-                                        ))}
-                                    </div>
-                                </div>
+                            <div className="pc-person">
+                                <img
+                                    src={PERSON.photo}
+                                    alt={PERSON.fullName}
+                                    className="pc-portrait"
+                                    width="384"
+                                    height="384"
+                                    decoding="async"
+                                />
+                                <h1 className="pc-person-name">{PERSON.fullName}</h1>
+                                <p className="pc-person-role">{PERSON.title}</p>
                             </div>
+
+                            <nav className="pc-contact-info" aria-label="Contact">
+                                {contactRows.map(({ id, icon, href, label, detail, ariaLabel, external, event }) => (
+                                    <a
+                                        key={id}
+                                        href={href}
+                                        className={`pc-contact-item pc-contact-${id}`}
+                                        aria-label={ariaLabel ? `${ariaLabel}${external ? ' (opens in a new tab)' : ''}` : undefined}
+                                        {...(external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                                        onClick={() => {
+                                            triggerHaptic(15);
+                                            if (event) track(event);
+                                        }}
+                                    >
+                                        {React.createElement(icon, { size: 16, className: 'pc-contact-icon', 'aria-hidden': true })}
+                                        <span className="pc-contact-label">
+                                            {label}
+                                            {detail && <span className="pc-contact-detail">{detail}</span>}
+                                        </span>
+                                        {external && <ArrowUpRight size={15} className="pc-contact-out" aria-hidden="true" />}
+                                    </a>
+                                ))}
+                            </nav>
                         </div>
                     </section>
 
                     {/* BACK SIDE */}
                     <section className="pc-card pc-card-back" inert={!isFlipped}>
-                        <div className="pc-inside">
-                            <div className="pc-shine" />
-                            <div className="pc-glare" />
-
-                            <div className="pc-back-layout">
-                                <div className="pc-back-brand">
-                                    <img src={avatarUrl} alt="" className="pc-back-logo" />
-                                    <div className="pc-back-brand-text">
-                                        <span className="pc-back-brand-name">{COMPANY.brand}</span>
-                                        <span className="pc-back-brand-tagline">{COMPANY.tagline}</span>
-                                    </div>
+                        <div className="pc-sheen" aria-hidden="true" />
+                        <div className="pc-face pc-back-face">
+                            <header className="pc-brand-row pc-brand-row-small">
+                                <img src={avatarUrl} alt="" className="pc-brand-logo" />
+                                <div className="pc-brand-text">
+                                    <span className="pc-company-name">{COMPANY.brand}</span>
+                                    <span className="pc-company-tagline">{COMPANY.tagline}</span>
                                 </div>
+                            </header>
 
-                                <p className="pc-back-oneliner">{COMPANY.cardLine}</p>
+                            <p className="pc-back-oneliner">{COMPANY.cardLine}</p>
 
-                                <div className="pc-back-products">
-                                    <h2 className="pc-back-heading">Products</h2>
-                                    <ul className="pc-product-list">
-                                        {PRODUCTS.map((product) => (
-                                            <li key={product.name} className="pc-product">
-                                                <div className="pc-product-head">
-                                                    {product.href ? (
-                                                        <a className="pc-product-name pc-product-link" href={product.href} target="_blank" rel="noreferrer">
-                                                            {product.name}
-                                                        </a>
-                                                    ) : (
-                                                        <span className="pc-product-name">{product.name}</span>
-                                                    )}
-                                                    {product.statusHref ? (
-                                                        <a
-                                                            className={`pc-status pc-status-${product.status} pc-status-link`}
-                                                            href={product.statusHref}
-                                                            target="_blank"
-                                                            rel="noreferrer"
-                                                        >
-                                                            {product.statusLabel}
-                                                        </a>
-                                                    ) : (
-                                                        <span className={`pc-status pc-status-${product.status}`}>{product.statusLabel}</span>
-                                                    )}
-                                                </div>
-                                                <p className="pc-product-desc">{product.short}</p>
-                                            </li>
-                                        ))}
-                                    </ul>
-                                    <a className="pc-back-more" href={COMPANY.productsUrl} target="_blank" rel="noreferrer">
-                                        All products at {COMPANY.websiteDisplay}
-                                        <ArrowUpRight size={14} aria-hidden="true" />
-                                    </a>
-                                </div>
-
-                                <div className="pc-back-footer">
-                                    <address className="pc-back-address">
-                                        {street}, {city}, {region} {postalCode}, {country}
-                                    </address>
-                                    <span className="pc-back-legal">
-                                        {COMPANY.shortLegalName} · {COMPANY.established}
-                                    </span>
-                                </div>
+                            <div className="pc-back-products">
+                                <h2 className="pc-back-heading">Products</h2>
+                                <ul className="pc-product-list">
+                                    {PRODUCTS.map((product) => (
+                                        <li key={product.name} className="pc-product">
+                                            <div className="pc-product-head">
+                                                {product.href ? (
+                                                    <a className="pc-product-name pc-product-link" href={product.href} target="_blank" rel="noreferrer">
+                                                        {product.name}
+                                                    </a>
+                                                ) : (
+                                                    <span className="pc-product-name">{product.name}</span>
+                                                )}
+                                                {product.statusHref ? (
+                                                    <a
+                                                        className={`pc-status pc-status-${product.status} pc-status-link`}
+                                                        href={product.statusHref}
+                                                        target="_blank"
+                                                        rel="noreferrer"
+                                                    >
+                                                        {product.statusLabel}
+                                                    </a>
+                                                ) : (
+                                                    <span className={`pc-status pc-status-${product.status}`}>{product.statusLabel}</span>
+                                                )}
+                                            </div>
+                                            <p className="pc-product-desc">{product.short}</p>
+                                        </li>
+                                    ))}
+                                </ul>
+                                <a className="pc-back-more" href={COMPANY.productsUrl} target="_blank" rel="noreferrer">
+                                    All products at {COMPANY.websiteDisplay}
+                                    <ArrowUpRight size={14} aria-hidden="true" />
+                                </a>
                             </div>
+
+                            <footer className="pc-back-footer">
+                                <span className="pc-dpiit-badge">{COMPANY.recognition}</span>
+                                <address className="pc-back-address">
+                                    {street}, {city}, {region} {postalCode}, {country}
+                                </address>
+                                <span className="pc-back-legal">
+                                    {COMPANY.shortLegalName} · {COMPANY.established}
+                                </span>
+                            </footer>
                         </div>
                     </section>
                 </div>

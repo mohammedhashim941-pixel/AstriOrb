@@ -4,14 +4,19 @@ import ActionToolbar from './component/ActionToolbar';
 import Toast from './component/Toast';
 import ErrorBoundary from './component/ErrorBoundary';
 import { usePrefersReducedMotion } from './utils/usePrefersReducedMotion';
+import { useMediaQuery } from './utils/useMediaQuery';
 import { preloadVCardPhoto } from './utils/vcard';
 import { initAnalytics } from './utils/analytics';
 import logo from './assets/logo.svg';
-import { grain, shape } from './assets/textures';
+import { grain } from './assets/textures';
 import './App.css';
 
 const loadQRCodeModal = () => import('./component/QRCodeModal');
 const QRCodeModal = React.lazy(loadQRCodeModal);
+
+// Wide screens get a save panel beside the card; phones never load it.
+const SavePanel = React.lazy(() => import('./component/SavePanel'));
+const WIDE_QUERY = '(min-width: 900px)';
 
 const whenIdle = (callback) => {
   if ('requestIdleCallback' in window) window.requestIdleCallback(callback, { timeout: 2000 });
@@ -23,6 +28,7 @@ function App() {
   const [toast, setToast] = useState({ message: '', type: 'success' });
   const [isFlipped, setIsFlipped] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
+  const isWide = useMediaQuery(WIDE_QUERY);
 
   // The card paints first; everything optional loads when the browser is free.
   useEffect(() => {
@@ -62,25 +68,32 @@ function App() {
       </div>
 
       <main className="card-container-flex">
-        <ProfileCard
-          key="v2-star-pattern"
-          avatarUrl={logo}
-          grainUrl={grain}
-          iconUrl={shape}
-          enableTilt={!reducedMotion}
-          enableMobileTilt={!reducedMotion}
-          behindGlowEnabled={true}
-          behindGlowColor="rgba(234, 146, 22, 0.45)"
-          innerGradient="linear-gradient(135deg, rgba(234, 146, 22, 0.12) 0%, rgba(29, 44, 47, 0.6) 45%, rgba(7, 22, 22, 0.85) 100%)"
-          isFlipped={isFlipped}
-        />
+        <div className="card-column">
+          <ProfileCard
+            key="v2-star-pattern"
+            avatarUrl={logo}
+            grainUrl={grain}
+            enableTilt={!reducedMotion}
+            enableMobileTilt={!reducedMotion}
+            behindGlowEnabled={true}
+            isFlipped={isFlipped}
+          />
 
-        <ActionToolbar
-          onOpenQR={handleOpenQR}
-          onShowToast={handleShowToast}
-          onFlip={handleToggleFlip}
-          isFlipped={isFlipped}
-        />
+          <ActionToolbar
+            onOpenQR={handleOpenQR}
+            onShowToast={handleShowToast}
+            onFlip={handleToggleFlip}
+            isFlipped={isFlipped}
+          />
+        </div>
+
+        {isWide && (
+          <ErrorBoundary>
+            <Suspense fallback={null}>
+              <SavePanel onShowToast={handleShowToast} />
+            </Suspense>
+          </ErrorBoundary>
+        )}
       </main>
 
       {isQRModalOpen && (

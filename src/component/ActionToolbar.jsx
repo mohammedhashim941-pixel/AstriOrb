@@ -73,6 +73,7 @@ const ActionToolbar = ({ onOpenQR, onShowToast, onFlip, isFlipped }) => {
 
         <a
           className="pc-toolbar-btn pc-toolbar-whatsapp"
+          title="Message on WhatsApp"
           href={PERSON.whatsapp}
           target="_blank"
           rel="noreferrer"
@@ -84,6 +85,7 @@ const ActionToolbar = ({ onOpenQR, onShowToast, onFlip, isFlipped }) => {
 
         <button
           className="pc-toolbar-btn pc-toolbar-flip"
+          title={isFlipped ? 'Show front' : 'About AstriOrb'}
           onClick={handleFlip}
           type="button"
           aria-label={isFlipped ? 'Flip card to front' : 'Flip card to back'}
@@ -92,12 +94,12 @@ const ActionToolbar = ({ onOpenQR, onShowToast, onFlip, isFlipped }) => {
           <span>{isFlipped ? 'Front' : 'Flip'}</span>
         </button>
 
-        <button className="pc-toolbar-btn pc-toolbar-share" onClick={handleShare} type="button">
+        <button className="pc-toolbar-btn pc-toolbar-share" title="Share this card" onClick={handleShare} type="button">
           <Share2 size={17} className="pc-toolbar-icon" aria-hidden="true" />
           <span>Share</span>
         </button>
 
-        <button className="pc-toolbar-btn pc-toolbar-qr" onClick={handleQR} type="button">
+        <button className="pc-toolbar-btn pc-toolbar-qr" title="Show QR code" onClick={handleQR} type="button">
           <QrCode size={17} className="pc-toolbar-icon" aria-hidden="true" />
           <span>QR Code</span>
         </button>
