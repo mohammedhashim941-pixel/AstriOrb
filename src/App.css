@@ -151,14 +151,20 @@ body {
 
 @media (max-width: 640px) {
   .App {
-    padding: 12px 0;
-    box-sizing: border-box;
+    align-items: stretch;
   }
 
-  /* Bottom padding keeps the card clear of the fixed action bar. */
+  /* Full-height column: the card centres in the space above the action bar,
+     and the bar sits at the bottom of the screen. */
   .card-container-flex {
-    padding: 16px 16px calc(88px + env(safe-area-inset-bottom));
-    gap: 16px;
+    min-height: 100vh;
+    min-height: 100dvh;
     width: 100%;
+    padding: 16px 16px 0;
+    gap: 16px;
+  }
+
+  .card-container-flex > .pc-card-wrapper {
+    margin-block: auto;
   }
 }

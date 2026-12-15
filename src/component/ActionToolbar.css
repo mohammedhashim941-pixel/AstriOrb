@@ -92,23 +92,32 @@
   }
 }
 
-/* Phones: fixed bottom bar. Save Contact is the one wide, filled action;
-   the rest are icon buttons whose labels stay readable to screen readers. */
+/* Save shows its long label everywhere except where a phone bar is tight. */
+.pc-save-short {
+  display: none;
+}
+
+/* Phones: a bottom bar that scales with the screen and the text size.
+   Save Contact takes whatever width is left; the other actions are square
+   icon buttons whose labels stay readable to screen readers. */
 @media (max-width: 640px) {
+  /* Sticky, not fixed: it rides at the bottom of the screen while the card
+     scrolls, and the page reserves its real height, whatever the text size. */
   .pc-toolbar-container {
-    position: fixed;
-    left: 0;
-    right: 0;
+    position: sticky;
     bottom: 0;
+    width: calc(100% + 32px);
+    margin: 0 -16px;
   }
 
   .pc-toolbar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) repeat(4, 48px);
-    gap: 6px;
+    --btn: clamp(42px, 12.5vw, 54px);
+    display: flex;
+    align-items: stretch;
+    gap: clamp(4px, 1.6vw, 8px);
     width: 100%;
     box-sizing: border-box;
-    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    padding: 10px clamp(8px, 3vw, 14px) calc(10px + env(safe-area-inset-bottom));
     border-width: 1px 0 0;
     border-radius: 20px 20px 0 0;
     background: rgba(8, 22, 23, 0.92);
@@ -121,7 +130,9 @@
   }
 
   .pc-toolbar-btn {
-    min-height: 48px;
+    flex: 0 0 var(--btn);
+    min-height: var(--btn);
+    min-width: 0;
     padding: 0;
     border-radius: 14px;
   }
@@ -138,10 +149,25 @@
   .pc-toolbar-flip { order: 5; }
 
   .pc-toolbar-save {
-    gap: 8px;
-    padding: 0 12px;
-    font-size: 15px;
+    flex: 1 1 auto;
+    gap: 0.5em;
+    padding: 0 0.8em;
+    overflow: hidden;
+    container-type: inline-size;
+    font-size: clamp(13.5px, 4.1vw, 15.5px);
     font-weight: 650;
+  }
+
+  .pc-toolbar-save span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .pc-toolbar-save .pc-toolbar-icon {
+    width: 1.2em;
+    height: 1.2em;
   }
 
   .pc-toolbar-btn:not(.pc-toolbar-save) span {
@@ -154,8 +180,8 @@
   }
 
   .pc-toolbar-btn:not(.pc-toolbar-save) .pc-toolbar-icon {
-    width: 20px;
-    height: 20px;
+    width: clamp(18px, 5.4vw, 22px);
+    height: clamp(18px, 5.4vw, 22px);
   }
 
   .pc-toolbar-whatsapp {
@@ -171,16 +197,19 @@
   }
 }
 
-/* Narrow phones: the Save icon goes so its label still fits. */
-@media (max-width: 359px) {
-  .pc-toolbar {
-    grid-template-columns: minmax(0, 1fr) repeat(4, 44px);
-    gap: 5px;
-    padding-left: 10px;
-    padding-right: 10px;
-  }
+/* Save steps down by the room it actually has (full label + icon needs
+   8.2em, the label alone 6.5em, "Save" + icon 4.1em). The limits are in em, so a
+   larger system text size switches label sooner instead of clipping it. */
+@container (max-width: 8.25em) {
+  .pc-toolbar-save .pc-toolbar-icon { display: none; }
+}
 
-  .pc-toolbar-save .pc-toolbar-icon {
-    display: none;
-  }
+@container (max-width: 6.6em) {
+  .pc-toolbar-save .pc-toolbar-icon { display: block; }
+  .pc-save-long { display: none; }
+  .pc-save-short { display: block; }
+}
+
+@container (max-width: 4.2em) {
+  .pc-toolbar-save .pc-toolbar-icon { display: none; }
 }

@@ -59,9 +59,16 @@ const ActionToolbar = ({ onOpenQR, onShowToast, onFlip, isFlipped }) => {
   return (
     <div className="pc-toolbar-container">
       <div className="pc-toolbar" role="group" aria-label="Card actions">
-        <button className="pc-toolbar-btn pc-toolbar-save" onClick={handleSaveContact} type="button">
+        <button
+          className="pc-toolbar-btn pc-toolbar-save"
+          onClick={handleSaveContact}
+          type="button"
+          aria-label="Save contact"
+        >
           <UserPlus size={18} className="pc-toolbar-icon" aria-hidden="true" />
-          <span>Save Contact</span>
+          {/* The bar shows whichever label fits the button's width. */}
+          <span className="pc-save-long" aria-hidden="true">Save Contact</span>
+          <span className="pc-save-short" aria-hidden="true">Save</span>
         </button>
 
         <a
